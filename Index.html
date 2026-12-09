@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<html lang="de">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>PADEL CREW</title>
+
+<style>
+
+body{margin:0;background:#f2f5ef;font-family:Arial;color:#193d30}
+
+header{background:#193d30;color:white;padding:35px 22px;border-radius:0 0 24px 24px}
+
+h1{font-size:38px;margin-bottom:8px}
+
+main{max-width:600px;margin:auto;padding:20px}
+
+.card{background:white;border-radius:16px;padding:20px;margin-bottom:16px}
+
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;box-sizing:border-box;margin:8px 0}
+
+button{padding:13px;border:0;border-radius:9px;background:#193d30;color:white;font-weight:bold}
+
+button.secondary{background:#dcebd6;color:#193d30}
+
+.slot{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+small{color:#718078}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div>🎾 PADEL CREW</div>
+
+<h1>Let's play.</h1>
+
+<p>Gemeinsam den perfekten Spieltermin finden.</p>
+
+</header>
+
+<main>
+
+<div class="card">
+
+<h2>📅 Unsere Spielwoche</h2>
+
+<p>Trage ein, wann du Zeit hast!</p>
+
+<label>Dein Name</label>
+
+<input id="name" placeholder="Dein Name">
+
+<div id="slots"></div>
+
+<button class="secondary" onclick="addSlot()">+ Zeit hinzufügen</button>
+
+<button onclick="alert('Bitte zuerst die Datenbankverbindung einrichten.')">Verfügbarkeit speichern</button>
+
+</div>
+
+</main>
+
+<script>
+
+function addSlot(){
+
+ const div=document.createElement("div");
+
+ div.className="slot";
+
+ div.innerHTML='<div><small>Datum</small><input type="date"></div><div><small>Von</small><input type="time"></div><div><small>Bis</small><input type="time"></div>';
+
+ document.getElementById("slots").appendChild(div);
+
+}
+
+addSlot();
+
+</script>
+
+</body>
+
+</html>
